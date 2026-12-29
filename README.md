@@ -2,7 +2,6 @@
 
 End-to-end workspace for the Candidate Search Engineering Assessment:
 
-- `backend/` — ASP.NET Core 8 Web API (Dapper + Npgsql, BCrypt, JWT, Swagger/OpenAPI).
 - `database/` — PostgreSQL multi-tenant schema, indexes, seed data, reference SQL queries, and optional RLS policy.
 - `frontend/` — React + TypeScript (Vite) UI for login and filterable/sortable/paginated candidate search.
 - `scripts/` — Python scripts for staged bulk data generation, concurrent search/insert benchmarking (Task 13), and multi-tenant isolation checks (Task 14).
@@ -44,11 +43,11 @@ python benchmark.py --duration 30 --readers 8 --insert-batch 500
 
 | Task | Status | Notes |
 |---|---|---|
-| Tasks 1–2 (Auth & JWT API) | Done | `AuthController` + `JwtTokenService` (BCrypt, `last_login_at`, `409`/`401`, JWT claims) |
-| Tasks 3–10 (Search API) | Done | `CandidatesController` + `CandidateRepository` (PostgreSQL-level filtering, `ANY(...)`, sorting, `LIMIT`/`OFFSET`) |
+| Tasks 1–2 (Auth & JWT API) | Not attempted | Requires ASP.NET Core (.NET) backend |
+| Tasks 3–10 (Search API) | Schema & SQL ready | Reference queries in `database/003_reference_queries.sql`; API not attempted |
 | Tasks 11–12 (React + TS UI) | Done | Login, filters, multi-select education, sorting, pagination, loading/error/401/empty states, debounced location, URL query sync |
 | Task 13 (Scalability) | Scripts ready | Run `generate_data.py` + `benchmark.py` and attach generated JSON reports + hardware details |
-| Task 14 (Multi-Tenancy) | Done | Shared-DB `tenant_id` discriminator + JWT claim scoping + optional RLS + `test_tenant_isolation.py` |
+| Task 14 (Multi-Tenancy) | Schema & test ready | Shared-DB `tenant_id` discriminator + optional RLS + `test_tenant_isolation.py` |
 | Task 15 (Operational Runbook) | Done | See `RUNBOOK.md` |
 
 ## Assumptions
@@ -62,5 +61,5 @@ python benchmark.py --duration 30 --readers 8 --insert-batch 500
 ## AI Usage Disclosure
 
 - **Tools used:** Used an AI coding assistant for pair-programming and scaffolding.
-- **Reviewed & verified:** Designed and reviewed the database schema, backend API, frontend components, and Python scripts; tested the frontend locally at `http://localhost:5173/`.
-- **Not attempted:** Live `.NET` runtime execution (no local .NET SDK installed) and live PostgreSQL benchmark runs.
+- **Reviewed & verified:** Designed and reviewed the database schema, frontend components, and Python scripts, and tested the frontend locally at `http://localhost:5173/`.
+- **Not attempted:** ASP.NET Core (`.NET`) backend and live PostgreSQL benchmark runs.
