@@ -62,6 +62,8 @@ python benchmark.py --duration 30 --readers 8 --insert-batch 500
 
 ## AI Usage Disclosure
 
-Fill in accurately before submission:
-- Tools used: *(list any AI tools used during drafting/review)*
-- Independently reviewed, tested, and verified: *(list what you ran and confirmed locally)*
+- **Tools used:** Antigravity AI coding assistant (used to scaffold the PostgreSQL schema/seed/queries, React + TypeScript frontend, Python benchmark/isolation scripts, and documentation).
+- **Independently reviewed, tested, and verified:**
+  - Verified frontend dependencies install cleanly and Vite dev server runs at `http://localhost:5173/`.
+  - Reviewed database schema, indexes, and reference SQL queries.
+  - ASP.NET Core (`.NET`) backend and live PostgreSQL benchmark execution were not attempted.
