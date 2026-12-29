@@ -43,7 +43,7 @@ python benchmark.py --duration 30 --readers 8 --insert-batch 500
 
 | Task | Status | Notes |
 |---|---|---|
-| Tasks 1–2 (Auth & JWT API) | Not attempted | Requires ASP.NET Core (.NET) backend |
+| Tasks 1–2 (Auth & JWT API) | Partial | Starter `Program.cs` (JWT config) + `AuthController` stubs in `backend/`; DB wiring pending |
 | Tasks 3–10 (Search API) | Schema & SQL ready | Reference queries in `database/003_reference_queries.sql`; API not attempted |
 | Tasks 11–12 (React + TS UI) | Done | Login, filters, multi-select education, sorting, pagination, loading/error/401/empty states, debounced location, URL query sync |
 | Task 13 (Scalability) | Scripts ready | Run `generate_data.py` + `benchmark.py` and attach generated JSON reports + hardware details |
